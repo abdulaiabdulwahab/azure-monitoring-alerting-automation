@@ -61,7 +61,7 @@ Azure Logic App --> Email notification
 All commands, configurations, and testing procedures
 used in this project are documented here:
 
-📘 [View Project Commands][PROJECT_COMMANDS.md]
+📘 [View Project Commands](PROJECT_COMMANDS.md)
 
 ## Monitoring scenarios
 
