@@ -1,0 +1,15 @@
+// Project 2 — Azure Automation & Monitoring
+// Purpose: Detect sustained high CPU usage on the monitored Linux VM.
+// Source: Perf table, populated by Azure Monitor Agent + Data Collection Rule.
+// Alert setup: Measure "Table rows"; fire when row count is greater than 0.
+// Threshold: Average CPU usage above 80% in the past 5 minutes.
+// Make sure the DCR collects: \Processor(*)\% Processor Time
+
+Perf
+| where TimeGenerated > ago(5m)
+| where ObjectName == "Processor"
+| where CounterName == "% Processor Time"
+| summarize AvgCPU = round(avg(CounterValue), 2) by Computer
+| where AvgCPU > 80
+| project Computer, AvgCPU
+| order by AvgCPU desc

@@ -1,0 +1,14 @@
+// Project 2 — Azure Automation & Monitoring
+// Purpose: Detect repeated failed SSH password authentication attempts.
+// Source: Syslog table, collected from Linux auth/authpriv facilities by the DCR.
+// Alert setup: Measure "Table rows"; fire when row count is greater than 0.
+// Threshold: 5 or more matching failed-password events in 5 minutes per VM.
+// Note: This is a targeted SSH password-failure signal, not every authentication failure.
+
+Syslog
+| where TimeGenerated > ago(5m)
+| where SyslogMessage contains "Failed password"
+| summarize FailedAttempts = count() by Computer
+| where FailedAttempts >= 5
+| project Computer, FailedAttempts
+| order by FailedAttempts desc

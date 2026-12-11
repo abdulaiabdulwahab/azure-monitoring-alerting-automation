@@ -1,0 +1,17 @@
+// Project 2 — Azure Automation & Monitoring
+// Purpose: Detect low available disk space on the Linux root filesystem (/).
+// Source: Perf table, populated by Azure Monitor Agent + Data Collection Rule.
+// Alert setup: Measure "Table rows"; fire when row count is greater than 0.
+// Threshold: Latest free disk space is below 1,024 MB (approximately 1 GiB).
+// Make sure the DCR collects: \Logical Disk(*)\Free Megabytes
+// If this query returns no data, inspect Perf's ObjectName and InstanceName values.
+
+Perf
+| where TimeGenerated > ago(10m)
+| where ObjectName in ("Logical Disk", "LogicalDisk")
+| where CounterName == "Free Megabytes"
+| where InstanceName == "/"
+| summarize arg_max(TimeGenerated, CounterValue) by Computer, InstanceName
+| where CounterValue < 1024
+| project TimeGenerated, Computer, InstanceName, FreeMB = round(CounterValue, 2)
+| order by FreeMB asc

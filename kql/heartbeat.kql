@@ -1,0 +1,12 @@
+// Project 2 — Azure Automation & Monitoring
+// Purpose: Check when Azure Monitor Agent last reported from each VM.
+// Source: Heartbeat table.
+// This is a diagnostic query, NOT a complete no-data / missing-heartbeat alert.
+// A VM that never reported in the lookback window will not appear here.
+
+Heartbeat
+| where TimeGenerated > ago(1h)
+| summarize LastHeartbeat = max(TimeGenerated) by Computer, _ResourceId
+| extend MinutesSinceLastHeartbeat = datetime_diff('minute', now(), LastHeartbeat)
+| project Computer, LastHeartbeat, MinutesSinceLastHeartbeat, _ResourceId
+| order by MinutesSinceLastHeartbeat desc
