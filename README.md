@@ -8,7 +8,7 @@ A company cannot rely on engineers checking its servers around the clock. In thi
 
 ## Walkthrough video
 
-**[▶ Watch the project walkthrough] https://youtu.be/sQKwmIfcic0**
+**[▶ Watch the project walkthrough] (https://youtu.be/sQKwmIfcic0)**
 
 
 ## Architecture
